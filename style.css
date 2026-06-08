@@ -1,0 +1,440 @@
+/*global*/
+*{outline:none;}
+* {
+  box-sizing: border-box;
+}
+body{
+  margin:0;
+  overflow:hidden;
+  background: rgb(100,100,100);
+}
+
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:0;
+}
+/* GUI */
+.guiHolder{
+  z-index: 1;
+  position: fixed;
+  left: 10px;
+  top: 15px;
+  padding: 15px;
+
+  background: rgb(93, 93, 93);
+  backdrop-filter: blur(12px);
+
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.3);
+
+  width: 300px;
+  max-width: 90vw;
+
+  display: flex;
+  flex-direction: column;
+  gap: 2.5px;
+}
+
+.guiTitle {
+  font-family: Montserrat, sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 28px;
+  text-align: center;
+  text-shadow: 0 0 20px rgba(179, 222, 255, 0.75), 0 0 32px rgba(0, 42, 255, 0.5);
+  margin-bottom: 10px;
+}
+
+.label {
+  font-family: Montserrat;
+  font-size: 12.7px;
+  color: rgba(255,255,255,0.9);
+
+  margin: 0;
+  line-height: 1;
+  letter-spacing: 0.2px;
+}
+
+input[type="range"] {
+  margin: 0;
+}
+
+input,
+select {
+  width: 100%;
+  min-width: 0;
+
+  padding: 4px 4px;
+
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.15);
+
+  background: rgba(255,255,255,0.12);
+  color: white;
+
+  font-family: Montserrat;
+  font-size: 12.7px;
+
+  backdrop-filter: blur(10px);
+}
+
+/*buttons*/
+button{
+  width: 100%;
+  padding: 6px;
+
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.25);
+
+  background: rgba(255,255,255,0.15);
+  color: white;
+
+  font-family: Montserrat;
+  font-size: 12.7px;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+button:hover{
+  background: rgba(255,255,255,0.3);
+  transform: scale(1.02);
+}
+button:active{
+  transform: scale(0.98);
+}
+
+/* sliders */
+input[type="range"]{
+  accent-color: #b3deff;
+}
+
+/* colorpicker */
+input[type="color"] {
+  width: 50px;
+  height: 52px;
+
+  padding: 0;
+  border: none;
+
+  border-radius: 50%;
+  overflow: hidden;
+
+  cursor: pointer;
+
+  background: transparent;
+
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+input[type="color"]::-webkit-color-swatch-wrapper {
+  border-radius: 50%;
+}
+
+input[type="color"]::-webkit-color-swatch {
+  border: none;
+  border-radius: 50%;
+}
+
+.guiRow {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+
+  align-items: center;
+  gap: 10px;
+
+  width: 100%;
+  padding-top: 3px;
+  padding-bottom: 1px;
+}
+
+.separator {
+  width: 100%;
+  height: 2px;
+  background: rgba(255,255,255,0.3);
+  margin: 20px 0;
+}
+
+.sliderGrid2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.gridCell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.layerControls {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  align-items: center;
+}
+
+.layerControls select {
+  flex: 1;
+  height: 42px;
+  max-height: 30px;
+  padding-top: 10px;
+  padding-left:2px;
+  padding: 2px 6px;
+  line-height: 1.2;
+}
+
+.layerControls button {
+  width: 42px;
+  height: 30px;
+  max-width: 30px;
+  padding: 0;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.guiRow select,
+.guiRow input,
+.guiRow button{
+  flex:1;
+}
+
+.colorRow{
+  display:flex;
+  justify-content:left;
+  align-items:left;
+  padding-top:10px;
+  padding-bottom:10px;
+  gap:10px;
+}
+
+.gradientBox {
+  width: 100%;
+  height: 34px;
+  border-radius: 50px;
+  overflow: hidden;
+
+  display: flex;
+  border: 0px solid rgba(255,255,255,0.15);
+}
+
+.gradientZone {
+  flex: 1;
+  cursor: pointer;
+}
+
+.buttonGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  width: 60%;
+}
+.buttonGrid button {
+  width: 35px;
+  height: 35px;
+  margin: 0px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon {
+  width: 100%;
+  height: 100%;
+}
+.iconRecord {
+  width: 80%;
+  height: 80%;
+}
+/* toggle switch */
+.guiHolder input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 42px;
+  height: 22px;
+
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.25);
+
+  border-radius: 999px;
+  position: relative;
+
+  cursor: pointer;
+  transition: 0.25s ease;
+  backdrop-filter: blur(8px);
+}
+
+/* knob */
+.guiHolder input[type="checkbox"]::before {
+  content: "";
+
+  position: absolute;
+  top: 50%;
+  left: 3px;
+
+  width: 16px;
+  height: 16px;
+
+  transform: translateY(-50%);
+  border-radius: 50%;
+
+  background: rgba(255,255,255,0.9);
+
+  transition: 0.25s ease;
+}
+
+/* checked state*/
+.guiHolder input[type="checkbox"]:checked {
+  background: rgba(179, 222, 255, 0.35);
+  border: 1px solid rgba(179, 222, 255, 0.6);
+}
+
+.guiHolder input[type="checkbox"]:checked::before {
+  left: 22px;
+  background: white;
+}
+
+/* neben Toggle */
+.guiHolder label {
+  font-family: Montserrat;
+  color: white;
+  font-size: 12.7px;
+}
+.guiHolder .checkbox-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+.toggleRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+
+  align-items: center;
+  gap: 10px;
+
+  width: 100%;
+}
+.recordRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.recordRow button {
+  width: 35px;
+  height: 35px;
+    flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.recordLabel {
+  font-family: Montserrat;
+  font-size: 12.7px;
+  color: rgba(255,255,255,0.9);
+  white-space: nowrap;
+  min-width: 80px;
+}
+.aboutOverlay {
+  position: fixed;
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 9999;
+
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+
+/* hidden state */
+.aboutOverlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* INFO */
+.aboutCard {
+  position: relative;
+  width: 450px;
+  max-width: 90vw;
+
+  padding: 22px 22px 18px 22px;
+
+  border-radius: 16px;
+
+  background: rgba(93, 93, 93, 0.85);
+  backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    0 0 40px rgba(179, 222, 255, 0.15);
+
+  color: white;
+
+  font-family: Montserrat, sans-serif;
+
+  transform: scale(0.98);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.aboutOverlay:not(.hidden) .aboutCard {
+  transform: scale(1);
+}
+
+/* TITLE */
+.aboutTitle {
+  font-size: 15px;
+  font-weight: 800;
+  font-family: Montserrat, sans-serif;
+  letter-spacing: 0.5px;
+text-align: left;
+padding-top: 10px;
+  margin-top: 20px;
+    margin-top: 3px;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow:
+    0 0 18px rgba(179, 222, 255, 0.5);
+}
+
+/* TEXT */
+.aboutText {
+  font-size: 12.7px;
+  line-height: 1.5;
+
+  color: rgba(255, 255, 255, 0.85);
+
+  margin-bottom: 10px;
+}
+
+/* CLOSE BUTTON */
+.aboutClose {
+position: absolute; 
+transform: translate(390px, -10px); 
+width: 28px; 
+height: 28px;
+  border-radius: 50%; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.2); color: white; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s ease;
+}
+.aboutClose:hover {
+  background: rgba(179, 222, 255, 0.25);
+  transform: translate(390px, -10px) scale(1.05);
+}
